@@ -3,27 +3,30 @@
 <style>
 :root{--navy:#17365d;--pale:#eaf0f6;--line:#cbd5df;--bg:#f3f6fa}*{box-sizing:border-box}body{margin:0;font:14px Arial;background:var(--bg);color:#17212d}header{background:var(--navy);color:white;padding:16px}header h1{font-size:20px;margin:0 0 5px}header p{margin:0;font-size:12px}nav{display:flex;gap:6px;overflow:auto;padding:9px;background:#fff;position:sticky;top:0;z-index:2}nav button{white-space:nowrap;background:var(--pale);color:var(--navy)}main{max-width:850px;margin:auto;padding:10px}.card{background:white;border:1px solid var(--line);border-radius:10px;padding:13px;margin:10px 0}h2{font-size:16px;color:var(--navy);margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}label{display:block;font-size:12px;font-weight:bold;margin-bottom:4px;color:#425166}input,select,textarea{width:100%;padding:10px;border:1px solid #bdc8d4;border-radius:6px;font:14px Arial;background:white}textarea{min-height:75px}.field{margin-bottom:9px}button{border:0;border-radius:7px;padding:10px 12px;font-weight:bold;background:var(--navy);color:white;cursor:pointer}.secondary{background:var(--pale);color:var(--navy)}.danger{background:#fce8e6;color:#9c2720}.row{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.entry{border:1px solid var(--line);padding:10px;border-radius:8px;margin:8px 0}.hide{display:none}.hint{font-size:12px;color:#64748b;line-height:1.4}table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid var(--line);padding:7px;text-align:left;vertical-align:top}th{background:var(--pale)}#msg{color:#176b38;font-size:12px}@media(max-width:560px){.grid{grid-template-columns:1fr}}#printReport{display:none}
 @media print{
-  body{background:#fff;color:#17212d;font:10.5pt Arial,sans-serif}
-  body>header,body>nav,body>main{display:none!important}
-  #printReport{display:block!important;padding:0;margin:0}
-  .print-head{background:#17365d;color:#fff;padding:18px 20px;margin-bottom:16px}
-  .print-head h1{font-size:18pt;margin:0 0 5px}
-  .print-head p{font-size:9pt;margin:2px 0}
-  .print-title{font-size:14pt;text-align:center;color:#17365d;margin:14px 0 12px}
-  .print-meta{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:9.5pt}
-  .print-meta td{border:1px solid #aebbc8;padding:7px;width:25%}
-  .print-meta b{color:#17365d}
-  .print-section{font-size:11pt;color:#17365d;border-bottom:2px solid #17365d;padding:5px 0;margin:16px 0 7px}
-  .print-table{width:100%;border-collapse:collapse;font-size:9pt}
-  .print-table th{background:#eaf0f6;color:#17365d}
-  .print-table th,.print-table td{border:1px solid #aebbc8;padding:7px;text-align:left;vertical-align:top}
-  .print-note{border:1px solid #aebbc8;padding:9px;min-height:28px;white-space:pre-wrap}
-  .print-sign{margin-top:28px;display:flex;justify-content:space-between}
-  .print-sign div{width:42%;border-top:1px solid #526273;padding-top:6px}
-  .print-foot{margin-top:18px;border-top:1px solid #cbd5df;padding-top:6px;font-size:8pt;color:#526273;text-align:center}
-  tr{break-inside:avoid}
-}
-</style></head><body>
+@page{size:A4;margin:14mm 13mm 15mm}
+body{background:#fff;color:#202b38;font:9.5pt Arial,sans-serif;line-height:1.35}
+body>header,body>nav,body>main{display:none!important}
+#printReport{display:block!important;padding:0;margin:0}
+.print-head{background:#17365d;color:#fff;padding:17px 20px;border-left:7px solid #4b91c8;margin-bottom:13px}
+.print-head h1{font-size:17pt;letter-spacing:.35px;margin:0 0 4px}
+.print-head p{font-size:8.5pt;margin:2px 0;color:#eef4fa}
+.print-title{font-size:13pt;text-align:center;color:#17365d;letter-spacing:.8px;margin:12px 0}
+.print-meta{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:8.5pt;table-layout:fixed}
+.print-meta td{border:1px solid #b9c5d1;padding:7px 8px;vertical-align:top;overflow-wrap:anywhere}
+.print-meta b{display:block;color:#52677d;font-size:7.3pt;text-transform:uppercase;letter-spacing:.35px;margin-bottom:3px}
+.print-section{font-size:9.5pt;color:#17365d;background:#edf2f7;border-left:4px solid #376b9a;padding:7px 9px;margin:14px 0 6px;letter-spacing:.25px}
+.print-table{width:100%;border-collapse:collapse;font-size:8.2pt;table-layout:fixed;margin:0 0 8px}
+.print-table th{background:#dfe8f1;color:#17365d;font-weight:700;text-transform:uppercase;font-size:7.4pt;letter-spacing:.2px}
+.print-table th,.print-table td{border:1px solid #bdc8d3;padding:6px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.print-table tbody tr:nth-child(even){background:#f7f9fb}
+.print-note{border:1px solid #bdc8d3;background:#fbfcfd;padding:8px 10px;min-height:25px;white-space:pre-wrap;overflow-wrap:anywhere}
+.print-sign{margin-top:27px;display:flex;justify-content:space-between;gap:35px}
+.print-sign div{width:43%;border-top:1px solid #526273;padding-top:6px;min-height:32px}
+.print-sign b{color:#17365d;font-size:8.5pt}
+.print-foot{margin-top:16px;border-top:1px solid #cbd5df;padding-top:6px;font-size:7.5pt;color:#64748b;text-align:center}
+tr{break-inside:avoid;page-break-inside:avoid}
+h2{break-after:avoid;page-break-after:avoid}
+}</style></head><body>
 <header><h1>CCOPL QAQC</h1><p>Carbon Circle One Private Limited · 10 TPD Biogas Plant · Adhkata Nazrana, Bareilly, Uttar Pradesh</p></header>
 <section id="printReport" class="print-only"></section>
 <nav class="no-print"><button onclick="show('daily')">Daily Report</button><button onclick="show('registers')">Registers</button><button onclick="show('inspection')">Inspection Forms</button><button onclick="show('tools')">Tools</button><button onclick="show('backup')">Backup</button></nav><main>
@@ -64,7 +67,19 @@ function save(){let d=collect();localStorage.setItem(key+'_draft',JSON.stringify
 function cleanRows(rows){return (rows||[]).map(r=>(r||[]).map(x=>String(x||'').trim())).filter(r=>r.some(Boolean))}
 function reportDate(v){if(!v)return '—';let p=v.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:v}
 function reportDataText(d){let lines=['CCOPL QAQC – DAILY OWNER QA/QC REPORT','Carbon Circle One Private Limited','10 TPD Biogas Plant','', 'Report No.: '+(d.report||'—'),'Date: '+reportDate(d.date),'Prepared by: '+(d.prepared||'—'),'Area: '+(d.area||'—'),'Weather / Shift: '+(d.weather||'—'),'','WORK & QUALITY ACTIVITIES'];cleanRows(d.activities).forEach((r,i)=>lines.push((i+1)+'. '+r.filter(Boolean).join(' | ')));let tests=cleanRows(d.tests);if(tests.length){lines.push('','TESTS / INSPECTIONS');tests.forEach((r,i)=>lines.push((i+1)+'. '+r.filter(Boolean).join(' | ')))}if(d.issues.trim())lines.push('','OBSERVATIONS / NCR / PENDING ACTIONS',d.issues.trim());if(d.plan.trim())lines.push('','NEXT DAY PLAN',d.plan.trim());if(d.summary.trim())lines.push('','DAILY SUMMARY',d.summary.trim());lines.push('','Reviewed by: '+(d.reviewed||'—'));return lines.join('\\n')}
-function buildPrintReport(){let d=collect(),acts=cleanRows(d.activities),tests=cleanRows(d.tests);let pa=d.previousActions||[];let actionHtml=pa.length?'<h2 class="print-section">PREVIOUS DAY ACTION TRACKER</h2><table class="print-table"><thead><tr><th>S. No.</th><th>Previous action / observation</th><th>Owner</th><th>Action taken</th><th>Status</th></tr></thead><tbody>'+pa.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.description)+'</td><td>'+esc(x.owner||'—')+'</td><td>'+esc(x.taken||'—')+'</td><td>'+esc(x.status)+'</td></tr>').join('')+'</tbody></table>':'';let rows=(items,heads)=>items.length?'<table class="print-table"><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+items.map((r,i)=>'<tr><td>'+(i+1)+'</td>'+heads.slice(1).map((h,j)=>'<td>'+esc(r[j]||'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<p>No entries recorded.</p>';let block=(heading,value)=>value&&value.trim()?'<h2 class="print-section">'+heading+'</h2><div class="print-note">'+esc(value.trim())+'</div>':'';$('printReport').innerHTML='<div class="print-head"><h1>CARBON CIRCLE ONE PRIVATE LIMITED</h1><p>10 TPD Biogas Plant · Adhkata Nazrana, Bareilly, Uttar Pradesh</p><p>OWNER QA/QC – CIVIL</p></div><h1 class="print-title">DAILY QUALITY REPORT</h1><table class="print-meta"><tr><td><b>Report No.</b><br>'+esc(d.report||'—')+'</td><td><b>Date</b><br>'+esc(reportDate(d.date))+'</td><td><b>Prepared by</b><br>'+esc(d.prepared||'—')+'</td><td><b>Area / Location</b><br>'+esc(d.area||'—')+'</td></tr><tr><td colspan="2"><b>Project</b><br>'+esc(d.project||'—')+'</td><td colspan="2"><b>Weather / Shift</b><br>'+esc(d.weather||'—')+'</td></tr></table><h2 class="print-section">WORK & QUALITY ACTIVITIES</h2>'+rows(acts,['S. No.','Activity / Work Front','Location / Status','Observation / Result','Remarks / Action'])+(tests.length?'<h2 class="print-section">TESTS / INSPECTIONS / DOCUMENTATION</h2>'+rows(tests,['S. No.','Test / Inspection','Sample / Report Ref.','Requirement / Result','Witness / Remarks']):'')+actionHtml+block('NEW OBSERVATIONS / NCR / PENDING ACTIONS',d.issues)+block('NEXT DAY PLAN',d.plan)+block('DAILY SUMMARY',d.summary)+'<div class="print-sign"><div><b>Prepared by</b><br>'+esc(d.prepared||'—')+'</div><div><b>Reviewed by</b><br>'+esc(d.reviewed||'—')+'</div></div><div class="print-foot">CCOPL QAQC · Daily Owner QA/QC Report · Generated from site records</div>'}
+function buildPrintReport(){
+ let d=collect(),acts=cleanRows(d.activities),tests=cleanRows(d.tests),pa=d.previousActions||[];
+ const section=h=>'<h2 class="print-section">'+h+'</h2>';
+ const table=(items,heads,widths)=>items.length?'<table class="print-table"><colgroup>'+widths.map(w=>'<col style="width:'+w+'%">').join('')+'</colgroup><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+items.map((r,i)=>'<tr><td>'+(i+1)+'</td>'+heads.slice(1).map((h,j)=>'<td>'+esc(r[j]||'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<div class="print-note">No entries recorded.</div>';
+ const note=(h,v)=>v&&v.trim()?section(h)+'<div class="print-note">'+esc(v.trim())+'</div>':'';
+ const action=pa.length?section('PREVIOUS DAY ACTION TRACKER')+'<table class="print-table"><colgroup><col style="width:7%"><col style="width:27%"><col style="width:15%"><col style="width:33%"><col style="width:18%"></colgroup><thead><tr><th>No.</th><th>Previous action / observation</th><th>Owner</th><th>Action taken</th><th>Status</th></tr></thead><tbody>'+pa.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.description)+'</td><td>'+esc(x.owner||'—')+'</td><td>'+esc(x.taken||'—')+'</td><td>'+esc(x.status||'—')+'</td></tr>').join('')+'</tbody></table>':'';
+ $('printReport').innerHTML='<div class="print-head"><h1>CARBON CIRCLE ONE PRIVATE LIMITED</h1><p>10 TPD Biogas Plant</p><p>Adhkata Nazrana, Bareilly, Uttar Pradesh</p></div><h1 class="print-title">DAILY OWNER QA/QC REPORT</h1>'+
+ '<table class="print-meta"><tr><td colspan="2"><b>Report Number</b>'+esc(d.report||'—')+'</td><td><b>Report Date</b>'+esc(reportDate(d.date))+'</td><td><b>Shift / Weather</b>'+esc(d.weather||'—')+'</td></tr><tr><td colspan="2"><b>Project</b>'+esc(d.project||'—')+'</td><td><b>Area / Location</b>'+esc(d.area||'—')+'</td><td><b>Prepared By</b>'+esc(d.prepared||'—')+'</td></tr></table>'+
+ section('1. WORK AND QUALITY ACTIVITIES')+table(acts,['No.','Activity / Work Front','Location / Status','Observation / Result','Remarks / Action'],[7,23,23,24,23])+
+ (tests.length?section('2. TESTS, INSPECTIONS AND DOCUMENTATION')+table(tests,['No.','Test / Inspection','Sample / Report Ref.','Requirement / Result','Witness / Remarks'],[7,23,23,24,23]):'')+action+
+ note('OBSERVATIONS, NCRs AND NEW PENDING ACTIONS',d.issues)+note('NEXT DAY WORK PLAN',d.plan)+note('DAILY SUMMARY',d.summary)+
+ '<div class="print-sign"><div><b>Prepared By</b><br>'+esc(d.prepared||'—')+'</div><div><b>Reviewed By</b><br>'+esc(d.reviewed||'—')+'</div></div><div class="print-foot">Carbon Circle One Private Limited | CCOPL QAQC | Controlled site quality record</div>';
+}
 function reportFileName(d){return (d.report||'DQR-CIVIL').replace(/[^a-zA-Z0-9-]/g,'-')+'_'+(d.date||localDate())+'.pdf'}
 function printReport(){save();buildPrintReport();if(window.AndroidBridge&&AndroidBridge.saveDailyPdf){AndroidBridge.saveDailyPdf(reportFileName(collect()));$('msg').textContent='Saving PDF to Downloads/DQR CCPL…';}if(window.AndroidBridge&&AndroidBridge.printPage)AndroidBridge.printPage();else window.print()}
 function share(){save();let d=collect(),t=reportDataText(d);buildPrintReport();if(window.AndroidBridge&&AndroidBridge.saveDailyPdf)AndroidBridge.saveDailyPdf(reportFileName(d));if(window.AndroidBridge)AndroidBridge.share('CCOPL QAQC '+d.date,t);else if(navigator.share)navigator.share({title:'CCOPL QAQC Report',text:t});else if(navigator.clipboard)navigator.clipboard.writeText(t);$('msg').textContent='Report saved to DQR CCPL and ready to share.'}
