@@ -1,39 +1,43 @@
-name: Build New QAQC Civil APK
+name: Build QAQC Civil APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: Extract Android project
+      - name: Extract project
         run: |
-          sudo apt-get update
-          sudo apt-get install -y unzip
-          unzip -q QAQC_Civil_New_Standalone_Project.zip -d extracted
-          cp -R extracted/QAQC_Civil_New_Project/. .
+          unzip -o QAQC_Civil_New_Standalone_Project.zip -d project
+          cp -R project/QAQC_Civil_New_Project/. .
 
-      - uses: actions/setup-java@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - uses: android-actions/setup-android@v4
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
 
       - name: Build APK
-        run: gradle --no-daemon assembleDebug
+        run: gradle assembleDebug
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: QAQC-Civil-New-APK
           path: app/build/outputs/apk/debug/app-debug.apk
