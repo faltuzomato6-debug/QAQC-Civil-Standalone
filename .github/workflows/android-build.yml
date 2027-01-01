@@ -1,43 +1,8 @@
-name: Build QAQC Civil APK
-
+name: Legacy build disabled
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-
 jobs:
-  build:
+  retired:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Extract project
-        run: |
-          unzip -o QAQC_Civil_New_Standalone_Project.zip -d project
-          cp -R project/QAQC_Civil_New_Project/. .
-
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v4
-
-      - name: Build APK
-        run: gradle assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: QAQC-Civil-New-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+      - run: echo 'Use the verified build.yml workflow.'
