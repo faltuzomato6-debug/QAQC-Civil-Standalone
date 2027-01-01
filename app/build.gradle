@@ -2,12 +2,12 @@ plugins { id 'com.android.application' }
 
 android {
     namespace 'com.qaqccivil.standalone'
-    compileSdk 37
+    compileSdk 36
     defaultConfig {
         applicationId 'com.qaqccivil.standalone'
         minSdk 23
-        targetSdk 37
-        versionCode 102
-        versionName '1.2.0'
+        targetSdk 36
+        versionCode 103
+        versionName '1.2.1'
     }
 }
