@@ -7,7 +7,20 @@ android {
         applicationId 'com.qaqccivil.standalone'
         minSdk 23
         targetSdk 36
-        versionCode 103
-        versionName '1.2.1'
+        versionCode 104
+        versionName '1.2.2'
+    }
+    signingConfigs {
+        debug {
+            storeFile file("ccopl-debug.keystore")
+            storePassword "ccopl-debug-2027"
+            keyAlias "ccopl-debug"
+            keyPassword "ccopl-debug-2027"
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
     }
 }
