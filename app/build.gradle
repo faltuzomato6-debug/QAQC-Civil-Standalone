@@ -4,11 +4,11 @@ android {
     namespace 'com.qaqccivil.standalone'
     compileSdk 36
     defaultConfig {
-        applicationId 'com.qaqccivil.standalone'
+        applicationId 'com.qaqccivil.ccoplqaqc'
         minSdk 23
         targetSdk 36
-        versionCode 104
-        versionName '1.2.2'
+        versionCode 105
+        versionName '1.2.3'
     }
     signingConfigs {
         debug {
